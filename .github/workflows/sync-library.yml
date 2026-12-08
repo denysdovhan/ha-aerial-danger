@@ -35,10 +35,11 @@ jobs:
             /custom_components/aerial_danger/manifest.json
           sparse-checkout-cone-mode: false
 
+      - name: Use trusted Python version
+        run: cp trusted/.python-version .python-version
+
       - name: 🐍 Set up Python
         uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
 
       - name: 🔄 Sync manifest with trusted script
         run: |
